@@ -387,7 +387,7 @@ BOOL _SmProcessEvent( tSmInstance *pSM, tStateEvent *pNewEvent )
                     DbgLog( DBG_MODULE_SM_ENGINE, DBG_LEVEL_NOISE, "%s internal: %s, e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
                 }
 #elif defined( RDK )
-                XLOGD_DEBUG( "%s internal: %s, e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
+                XLOGD_DEBUG( "%s internal: %s, e: %d, d: %p" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
 #endif
                 nextStateFunction( pNewEvent, ACT_INTERNAL, NULL );
                 bEventUsed = TRUE;
@@ -407,7 +407,7 @@ BOOL _SmProcessEvent( tSmInstance *pSM, tStateEvent *pNewEvent )
                         DbgLog( DBG_MODULE_SM_ENGINE, DBG_LEVEL_NOISE, "%s exit: %s, e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
                     }
 #elif defined( RDK )
-                    XLOGD_DEBUG( "%s exit: %s, e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
+                    XLOGD_DEBUG( "%s exit: %s, e: %d, d: %p" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
 #endif
 
                     pSM->pCurrState->mEntry( pNewEvent, ACT_EXIT, NULL );
@@ -423,7 +423,7 @@ BOOL _SmProcessEvent( tSmInstance *pSM, tStateEvent *pNewEvent )
                         DbgLog( DBG_MODULE_SM_ENGINE, DBG_LEVEL_NOISE, "%s enter: %s, e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
                     }
 #elif defined( RDK )
-                    XLOGD_DEBUG( "%s enter: %s, e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
+                    XLOGD_DEBUG( "%s enter: %s, e: %d, d: %p" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
 #endif
 
                     nextStateFunction( pNewEvent, ACT_ENTER, NULL );
@@ -440,7 +440,7 @@ BOOL _SmProcessEvent( tSmInstance *pSM, tStateEvent *pNewEvent )
                         DbgLog( DBG_MODULE_SM_ENGINE, DBG_LEVEL_NOISE, "%s event rejected by: %s, e: %d, d: %d" INST_NAME NEXT_ST_NAME, pNewEvent->mID, pNewEvent->mData );                    
                     }
 #elif defined( RDK )
-                    XLOGD_DEBUG( "%s event rejected by: %s, e: %d, d: %d" INST_NAME NEXT_ST_NAME, pNewEvent->mID, pNewEvent->mData );
+                    XLOGD_DEBUG( "%s event rejected by: %s, e: %d, d: %p" INST_NAME NEXT_ST_NAME, pNewEvent->mID, pNewEvent->mData );
 #endif
                 }
             }
@@ -493,7 +493,7 @@ void _SmDeferEvent( tSmInstance *pSM, tStateEvent *pNewEvent )
             DbgLog( DBG_MODULE_SM_ENGINE, DBG_LEVEL_NOISE, "%s state: %s" INST_NAME ST_NAME );
         }
 #elif defined( RDK )
-        XLOGD_ERROR( "%s state: %s event unused: e: %d, d: %d" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
+        XLOGD_ERROR( "%s state: %s event unused: e: %d, d: %p" INST_NAME ST_NAME, pNewEvent->mID, pNewEvent->mData );
 #endif
     }
 }
